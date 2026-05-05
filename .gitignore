@@ -1,0 +1,33 @@
+# Python virtual environment
+venv/
+.venv/
+env/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# API keys — never commit
+.env
+!.env.example
+
+# Node.js (hyperframes CLI installs via npx, no local node_modules needed)
+node_modules/
+npm-debug.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Future generated presentations (only the Zidane example is committed)
+# Uncomment the line below if you don't want generated output tracked
+# hyperframes-orchestrator/presentations/

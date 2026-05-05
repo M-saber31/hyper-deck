@@ -1,0 +1,342 @@
+<template id="beat-09-template">
+  <div data-composition-id="beat-09" data-width="1920" data-height="1080" data-duration="5.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // Background image fade in
+        tl.fromTo("[data-composition-id='beat-09'] .bg-image",
+          { opacity: 0 },
+          { opacity: 0.18, duration: 1.2, ease: "power2.out" }, 0.0);
+
+        // Navy panel fades in
+        tl.fromTo("[data-composition-id='beat-09'] .navy-panel",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.2);
+
+        // Heading fades up
+        tl.fromTo("[data-composition-id='beat-09'] .heading",
+          { y: 30, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" }, 0.4);
+
+        // Gold rule draws left to right
+        tl.fromTo("[data-composition-id='beat-09'] .gold-rule",
+          { scaleX: 0, transformOrigin: "left center" },
+          { scaleX: 1, duration: 0.5, ease: "power2.out" }, 1.1);
+
+        // Trophy 1 animates in
+        tl.fromTo("[data-composition-id='beat-09'] .trophy-item-1",
+          { y: 40, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 1.5);
+
+        // Trophy 2 animates in
+        tl.fromTo("[data-composition-id='beat-09'] .trophy-item-2",
+          { y: 40, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 2.0);
+
+        // Trophy 3 animates in
+        tl.fromTo("[data-composition-id='beat-09'] .trophy-item-3",
+          { y: 40, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 2.5);
+
+        // Year 1 count up
+        const year1 = { val: 2010 };
+        tl.fromTo(year1, { val: 2010 }, {
+          val: 2016,
+          duration: 0.8,
+          ease: "power3.out",
+          onUpdate: function () {
+            const el = document.querySelector("[data-composition-id='beat-09'] .year-1");
+            if (el) el.textContent = Math.round(year1.val);
+          }
+        }, 1.5);
+
+        // Year 2 count up
+        const year2 = { val: 2010 };
+        tl.fromTo(year2, { val: 2010 }, {
+          val: 2017,
+          duration: 0.8,
+          ease: "power3.out",
+          onUpdate: function () {
+            const el = document.querySelector("[data-composition-id='beat-09'] .year-2");
+            if (el) el.textContent = Math.round(year2.val);
+          }
+        }, 2.0);
+
+        // Year 3 count up
+        const year3 = { val: 2010 };
+        tl.fromTo(year3, { val: 2010 }, {
+          val: 2018,
+          duration: 0.8,
+          ease: "power3.out",
+          onUpdate: function () {
+            const el = document.querySelector("[data-composition-id='beat-09'] .year-3");
+            if (el) el.textContent = Math.round(year3.val);
+          }
+        }, 2.5);
+
+        // Trophy glow pulses (one-time, not infinite)
+        tl.fromTo("[data-composition-id='beat-09'] .trophy-icon-1",
+          { filter: "drop-shadow(0 0 0px #c9a96e)" },
+          { filter: "drop-shadow(0 0 18px #c9a96e)", duration: 0.4, ease: "power2.out" }, 2.1);
+        tl.fromTo("[data-composition-id='beat-09'] .trophy-icon-1",
+          { filter: "drop-shadow(0 0 18px #c9a96e)" },
+          { filter: "drop-shadow(0 0 6px #c9a96e)", duration: 0.4, ease: "power2.in" }, 2.5);
+
+        tl.fromTo("[data-composition-id='beat-09'] .trophy-icon-2",
+          { filter: "drop-shadow(0 0 0px #c9a96e)" },
+          { filter: "drop-shadow(0 0 18px #c9a96e)", duration: 0.4, ease: "power2.out" }, 2.6);
+        tl.fromTo("[data-composition-id='beat-09'] .trophy-icon-2",
+          { filter: "drop-shadow(0 0 18px #c9a96e)" },
+          { filter: "drop-shadow(0 0 6px #c9a96e)", duration: 0.4, ease: "power2.in" }, 3.0);
+
+        tl.fromTo("[data-composition-id='beat-09'] .trophy-icon-3",
+          { filter: "drop-shadow(0 0 0px #c9a96e)" },
+          { filter: "drop-shadow(0 0 18px #c9a96e)", duration: 0.4, ease: "power2.out" }, 3.1);
+        tl.fromTo("[data-composition-id='beat-09'] .trophy-icon-3",
+          { filter: "drop-shadow(0 0 18px #c9a96e)" },
+          { filter: "drop-shadow(0 0 6px #c9a96e)", duration: 0.4, ease: "power2.in" }, 3.5);
+
+        // Caption 1 fades in
+        tl.fromTo("[data-composition-id='beat-09'] .caption-main",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.6, ease: "power2.out" }, 3.4);
+
+        // Caption 2 fades in
+        tl.fromTo("[data-composition-id='beat-09'] .caption-sub",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.6, ease: "power2.out" }, 3.7);
+
+        // Exit fade
+        tl.fromTo("[data-composition-id='beat-09'] .container",
+          { opacity: 1 },
+          { opacity: 0, duration: 0.4, ease: "power2.in" }, 4.6);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["beat-09"] = tl;
+      })();
+    </script>
+
+    <!-- Background image -->
+    <img class="bg-image" src="../assets/beat-09-image.jpg" alt="" />
+
+    <div class="container">
+
+      <!-- Navy grounding panel -->
+      <div class="navy-panel"></div>
+
+      <!-- Heading -->
+      <h1 class="heading">The Architect</h1>
+
+      <!-- Gold rule -->
+      <div class="gold-rule"></div>
+
+      <!-- Trophy trio -->
+      <div class="trophy-row">
+
+        <div class="trophy-item trophy-item-1">
+          <svg class="trophy-icon trophy-icon-1" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#c9a96e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Cup body -->
+              <path d="M30 10 H70 V50 C70 75 50 85 50 85 C50 85 30 75 30 50 Z"/>
+              <!-- Left handle -->
+              <path d="M30 20 C15 20 10 35 20 42 C25 46 30 44 30 44"/>
+              <!-- Right handle -->
+              <path d="M70 20 C85 20 90 35 80 42 C75 46 70 44 70 44"/>
+              <!-- Stem -->
+              <line x1="50" y1="85" x2="50" y2="105"/>
+              <!-- Base plate -->
+              <rect x="30" y="105" width="40" height="6" rx="2"/>
+              <!-- Base foot -->
+              <rect x="22" y="111" width="56" height="6" rx="3"/>
+              <!-- Star on cup -->
+              <polygon points="50,25 53,33 62,33 55,38 58,46 50,41 42,46 45,38 38,33 47,33" stroke="#c9a96e" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <div class="year-label year-1">2016</div>
+        </div>
+
+        <div class="trophy-item trophy-item-2">
+          <svg class="trophy-icon trophy-icon-2" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#c9a96e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M30 10 H70 V50 C70 75 50 85 50 85 C50 85 30 75 30 50 Z"/>
+              <path d="M30 20 C15 20 10 35 20 42 C25 46 30 44 30 44"/>
+              <path d="M70 20 C85 20 90 35 80 42 C75 46 70 44 70 44"/>
+              <line x1="50" y1="85" x2="50" y2="105"/>
+              <rect x="30" y="105" width="40" height="6" rx="2"/>
+              <rect x="22" y="111" width="56" height="6" rx="3"/>
+              <polygon points="50,25 53,33 62,33 55,38 58,46 50,41 42,46 45,38 38,33 47,33" stroke="#c9a96e" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <div class="year-label year-2">2017</div>
+        </div>
+
+        <div class="trophy-item trophy-item-3">
+          <svg class="trophy-icon trophy-icon-3" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#c9a96e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M30 10 H70 V50 C70 75 50 85 50 85 C50 85 30 75 30 50 Z"/>
+              <path d="M30 20 C15 20 10 35 20 42 C25 46 30 44 30 44"/>
+              <path d="M70 20 C85 20 90 35 80 42 C75 46 70 44 70 44"/>
+              <line x1="50" y1="85" x2="50" y2="105"/>
+              <rect x="30" y="105" width="40" height="6" rx="2"/>
+              <rect x="22" y="111" width="56" height="6" rx="3"/>
+              <polygon points="50,25 53,33 62,33 55,38 58,46 50,41 42,46 45,38 38,33 47,33" stroke="#c9a96e" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <div class="year-label year-3">2018</div>
+        </div>
+
+      </div>
+
+      <!-- Captions -->
+      <p class="caption-main">Three consecutive UEFA Champions League titles — unprecedented in the modern era.</p>
+      <p class="caption-sub">No other manager in history has achieved this.</p>
+
+    </div>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;800&display=swap');
+
+      [data-composition-id="beat-09"] {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0d0d0d;
+      }
+
+      [data-composition-id="beat-09"] .bg-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        opacity: 0;
+        z-index: 0;
+        filter: grayscale(100%);
+      }
+
+      [data-composition-id="beat-09"] .container {
+        width: 1920px;
+        height: 1080px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+      }
+
+      [data-composition-id="beat-09"] .navy-panel {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 980px;
+        height: 420px;
+        background: #1a3a6b;
+        opacity: 0;
+        border-radius: 4px;
+        z-index: 1;
+        margin-top: 80px;
+      }
+
+      [data-composition-id="beat-09"] .heading {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 96px;
+        color: #f0ece0;
+        margin: 0 0 0 0;
+        padding: 0;
+        text-align: center;
+        position: relative;
+        z-index: 3;
+        letter-spacing: 2px;
+        line-height: 1.1;
+        margin-top: -60px;
+      }
+
+      [data-composition-id="beat-09"] .gold-rule {
+        width: 420px;
+        height: 4px;
+        background: #c9a96e;
+        margin: 18px auto 0 auto;
+        position: relative;
+        z-index: 3;
+        transform-origin: left center;
+      }
+
+      [data-composition-id="beat-09"] .trophy-row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 120px;
+        margin-top: 52px;
+        position: relative;
+        z-index: 3;
+      }
+
+      [data-composition-id="beat-09"] .trophy-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        opacity: 0;
+      }
+
+      [data-composition-id="beat-09"] .trophy-icon {
+        width: 180px;
+        height: 234px;
+      }
+
+      [data-composition-id="beat-09"] .year-label {
+        font-family: 'Inter', sans-serif;
+        font-weight: 800;
+        font-size: 52px;
+        color: #c9a96e;
+        text-align: center;
+        letter-spacing: 3px;
+        line-height: 1;
+      }
+
+      [data-composition-id="beat-09"] .caption-main {
+        font-family: 'Inter', sans-serif;
+        font-weight: 300;
+        font-size: 20px;
+        color: #ffffff;
+        text-align: center;
+        margin: 44px 0 0 0;
+        padding: 0;
+        opacity: 0;
+        position: relative;
+        z-index: 3;
+        max-width: 860px;
+        letter-spacing: 0.5px;
+        line-height: 1.6;
+      }
+
+      [data-composition-id="beat-09"] .caption-sub {
+        font-family: 'Inter', sans-serif;
+        font-weight: 300;
+        font-size: 20px;
+        color: #ffffff;
+        text-align: center;
+        margin: 10px 0 0 0;
+        padding: 0;
+        opacity: 0;
+        position: relative;
+        z-index: 3;
+        max-width: 860px;
+        letter-spacing: 0.5px;
+        line-height: 1.6;
+      }
+    </style>
+
+  </div>
+</template>

@@ -1,0 +1,280 @@
+<template id="beat-06-template">
+  <div data-composition-id="beat-06" data-width="1920" data-height="1080" data-duration="6.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // Photo fade in + Ken Burns
+        tl.fromTo("[data-composition-id='beat-06'] .bg-photo",
+          { opacity: 0, scale: 1.0 },
+          { opacity: 1, scale: 1.05, duration: 6.0, ease: "linear" }, 0.0);
+
+        // Overlay fade in
+        tl.fromTo("[data-composition-id='beat-06'] .bg-overlay",
+          { opacity: 0 },
+          { opacity: 1, duration: 1.0, ease: "power2.out" }, 0.0);
+
+        // Heading fade up
+        tl.fromTo("[data-composition-id='beat-06'] .heading",
+          { y: 30, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" }, 0.3);
+
+        // Gold rule draw
+        tl.fromTo("[data-composition-id='beat-06'] .gold-rule",
+          { width: 0, opacity: 1 },
+          { width: "420px", duration: 0.5, ease: "power2.out" }, 1.05);
+
+        // EUR stat count up
+        const counter = { val: 0 };
+        tl.fromTo(counter, { val: 0 }, {
+          val: 77.5,
+          duration: 1.2,
+          ease: "power3.out",
+          onUpdate: function () {
+            const el = document.querySelector("[data-composition-id='beat-06'] .stat-main-number");
+            if (el) el.textContent = "EUR " + counter.val.toFixed(1) + "M";
+          }
+        }, 1.3);
+
+        // Stat main container fade in
+        tl.fromTo("[data-composition-id='beat-06'] .stat-main-number",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.2);
+
+        // Stat caption
+        tl.fromTo("[data-composition-id='beat-06'] .stat-main-caption",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.5, ease: "power2.out" }, 1.8);
+
+        // Secondary stats staggered
+        tl.fromTo("[data-composition-id='beat-06'] .secondary-stat-1",
+          { opacity: 0, y: 15 },
+          { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.4);
+
+        tl.fromTo("[data-composition-id='beat-06'] .divider-1",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.55);
+
+        tl.fromTo("[data-composition-id='beat-06'] .secondary-stat-2",
+          { opacity: 0, y: 15 },
+          { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.55);
+
+        tl.fromTo("[data-composition-id='beat-06'] .divider-2",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.7);
+
+        tl.fromTo("[data-composition-id='beat-06'] .secondary-stat-3",
+          { opacity: 0, y: 15 },
+          { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.7);
+
+        // Bottom caption
+        tl.fromTo("[data-composition-id='beat-06'] .bottom-caption",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.5, ease: "power2.out" }, 3.0);
+
+        // Exit fade
+        tl.fromTo("[data-composition-id='beat-06'] .container",
+          { opacity: 1 },
+          { opacity: 0, duration: 0.4, ease: "power2.in" }, 5.6);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["beat-06"] = tl;
+      })();
+    </script>
+
+    <!-- Background photo -->
+    <img class="bg-photo" src="../assets/beat-06-image.jpg" alt="Zidane Real Madrid" />
+
+    <!-- Dark overlay with navy tint -->
+    <div class="bg-overlay"></div>
+
+    <!-- Main container -->
+    <div class="container">
+
+      <!-- Left content panel -->
+      <div class="content-panel">
+
+        <!-- Heading -->
+        <h1 class="heading">The Galactico</h1>
+
+        <!-- Gold rule -->
+        <div class="gold-rule"></div>
+
+        <!-- Main stat -->
+        <div class="stat-main-number">EUR 0.0M</div>
+        <div class="stat-main-caption">World record transfer fee — 2001</div>
+
+        <!-- Secondary stats row -->
+        <div class="secondary-stats-row">
+          <div class="secondary-stat-1">
+            <span class="stat-label">227 Appearances</span>
+          </div>
+          <div class="divider-1 stat-divider"></div>
+          <div class="secondary-stat-2">
+            <span class="stat-label">49 Goals</span>
+          </div>
+          <div class="divider-2 stat-divider"></div>
+          <div class="secondary-stat-3">
+            <span class="stat-label">1× La Liga</span>
+          </div>
+        </div>
+
+        <!-- Bottom caption -->
+        <div class="bottom-caption">Real Madrid CF — 2001 to 2006</div>
+
+      </div>
+
+    </div>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;800&display=swap');
+
+      [data-composition-id="beat-06"] {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0d0d0d;
+      }
+
+      [data-composition-id="beat-06"] .bg-photo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        object-position: center top;
+        filter: grayscale(100%) contrast(1.1);
+        z-index: 0;
+        opacity: 0;
+        transform-origin: center center;
+      }
+
+      [data-composition-id="beat-06"] .bg-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        background: linear-gradient(
+          105deg,
+          rgba(13, 13, 13, 0.92) 0%,
+          rgba(13, 13, 13, 0.88) 45%,
+          rgba(26, 58, 107, 0.55) 75%,
+          rgba(13, 13, 13, 0.70) 100%
+        );
+        z-index: 1;
+        opacity: 0;
+      }
+
+      [data-composition-id="beat-06"] .container {
+        width: 1920px;
+        height: 1080px;
+        position: relative;
+        z-index: 2;
+        overflow: hidden;
+      }
+
+      [data-composition-id="beat-06"] .content-panel {
+        position: absolute;
+        left: 100px;
+        top: 80px;
+        width: 1000px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      [data-composition-id="beat-06"] .heading {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 96px;
+        color: #f0ece0;
+        margin: 0 0 18px 0;
+        line-height: 1.05;
+        letter-spacing: -1px;
+        opacity: 0;
+      }
+
+      [data-composition-id="beat-06"] .gold-rule {
+        height: 4px;
+        width: 0;
+        background: #c9a96e;
+        margin-bottom: 52px;
+        border-radius: 2px;
+      }
+
+      [data-composition-id="beat-06"] .stat-main-number {
+        font-family: 'Inter', sans-serif;
+        font-weight: 800;
+        font-size: 120px;
+        color: #c9a96e;
+        line-height: 1.0;
+        margin-bottom: 16px;
+        letter-spacing: -2px;
+        opacity: 0;
+      }
+
+      [data-composition-id="beat-06"] .stat-main-caption {
+        font-family: 'Inter', sans-serif;
+        font-weight: 300;
+        font-size: 20px;
+        color: #ffffff;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 64px;
+        opacity: 0;
+      }
+
+      [data-composition-id="beat-06"] .secondary-stats-row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0;
+        margin-bottom: 52px;
+      }
+
+      [data-composition-id="beat-06"] .secondary-stat-1,
+      [data-composition-id="beat-06"] .secondary-stat-2,
+      [data-composition-id="beat-06"] .secondary-stat-3 {
+        opacity: 0;
+        padding: 0 36px;
+      }
+
+      [data-composition-id="beat-06"] .secondary-stat-1 {
+        padding-left: 0;
+      }
+
+      [data-composition-id="beat-06"] .stat-label {
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        font-size: 28px;
+        color: #f0ece0;
+        white-space: nowrap;
+      }
+
+      [data-composition-id="beat-06"] .stat-divider {
+        width: 1px;
+        height: 36px;
+        background: #c9a96e;
+        opacity: 0;
+        flex-shrink: 0;
+      }
+
+      [data-composition-id="beat-06"] .bottom-caption {
+        font-family: 'Inter', sans-serif;
+        font-weight: 300;
+        font-size: 20px;
+        color: #c9a96e;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        opacity: 0;
+      }
+    </style>
+
+  </div>
+</template>

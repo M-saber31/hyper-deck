@@ -1,0 +1,366 @@
+<template id="beat-07-template">
+  <div data-composition-id="beat-07" data-width="1920" data-height="1080" data-duration="6.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // Background image fade in
+        tl.fromTo("[data-composition-id='beat-07'] .bg-photo",
+          { opacity: 0 },
+          { opacity: 0.12, duration: 1.2, ease: "power2.out" }, 0);
+
+        // Heading fades up
+        tl.fromTo("[data-composition-id='beat-07'] .heading",
+          { y: 30, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" }, 0.2);
+
+        // Gold rule draws left to right
+        tl.fromTo("[data-composition-id='beat-07'] .gold-rule",
+          { scaleX: 0, transformOrigin: "left center" },
+          { scaleX: 1, duration: 0.5, ease: "power2.out" }, 0.9);
+
+        // Sub-heading fades in
+        tl.fromTo("[data-composition-id='beat-07'] .subheading",
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 1.1);
+
+        // Pitch diagram fades in
+        tl.fromTo("[data-composition-id='beat-07'] .pitch-diagram",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.8, ease: "power2.out" }, 0.4);
+
+        // Silhouette fades in
+        tl.fromTo("[data-composition-id='beat-07'] .zidane-silhouette",
+          { opacity: 0, scale: 0.95, transformOrigin: "center center" },
+          { opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" }, 0.5);
+
+        // Ball arc draws — animate stroke-dashoffset
+        tl.fromTo("[data-composition-id='beat-07'] .ball-arc",
+          { strokeDashoffset: 900 },
+          { strokeDashoffset: 0, duration: 1.5, ease: "power2.out" }, 0.8);
+
+        // Ball dot travels along path (simulated with x/y)
+        tl.fromTo("[data-composition-id='beat-07'] .ball-dot",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.8);
+
+        tl.fromTo("[data-composition-id='beat-07'] .ball-dot",
+          { attr: { cx: 220, cy: 480 } },
+          { attr: { cx: 620, cy: 210 }, duration: 1.5, ease: "power2.out" }, 0.8);
+
+        // Pull quote fades in last
+        tl.fromTo("[data-composition-id='beat-07'] .pull-quote",
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" }, 2.0);
+
+        // Date badge
+        tl.fromTo("[data-composition-id='beat-07'] .date-badge",
+          { opacity: 0, x: 20 },
+          { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 1.6);
+
+        // Exit fade
+        tl.fromTo("[data-composition-id='beat-07'] .container",
+          { opacity: 1 },
+          { opacity: 0, duration: 0.4, ease: "power2.in" }, 5.6);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["beat-07"] = tl;
+      })();
+    </script>
+
+    <!-- Background photo -->
+    <img class="bg-photo" src="../assets/beat-07-image.jpg" alt="" />
+
+    <div class="container">
+
+      <!-- Dark vignette overlay -->
+      <div class="vignette"></div>
+
+      <!-- Heading top-left -->
+      <div class="heading-block">
+        <h1 class="heading">The Volley</h1>
+        <div class="gold-rule"></div>
+        <p class="subheading">Champions League Final &mdash; May 15, 2002</p>
+      </div>
+
+      <!-- Central pitch diagram SVG -->
+      <svg class="pitch-diagram" viewBox="0 0 860 580" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+
+        <!-- Pitch outline -->
+        <rect x="60" y="40" width="740" height="500" fill="none" stroke="#c9a96e" stroke-width="1.5" opacity="0.35"/>
+
+        <!-- Centre line -->
+        <line x1="430" y1="40" x2="430" y2="540" stroke="#c9a96e" stroke-width="1" opacity="0.25"/>
+
+        <!-- Centre circle -->
+        <circle cx="430" cy="290" r="80" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.25"/>
+        <circle cx="430" cy="290" r="3" fill="#c9a96e" opacity="0.4"/>
+
+        <!-- Left penalty area -->
+        <rect x="60" y="170" width="160" height="240" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.3"/>
+        <!-- Left goal area -->
+        <rect x="60" y="225" width="60" height="130" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.25"/>
+        <!-- Left goal -->
+        <rect x="30" y="255" width="30" height="70" fill="none" stroke="#c9a96e" stroke-width="2" opacity="0.5"/>
+
+        <!-- Right penalty area -->
+        <rect x="640" y="170" width="160" height="240" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.3"/>
+        <!-- Right goal area -->
+        <rect x="740" y="225" width="60" height="130" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.25"/>
+        <!-- Right goal -->
+        <rect x="800" y="255" width="30" height="70" fill="none" stroke="#c9a96e" stroke-width="2.5" opacity="0.7"/>
+
+        <!-- Goal highlight (top-left corner of right goal) -->
+        <circle cx="808" cy="262" r="6" fill="#c9a96e" opacity="0.9"/>
+        <text x="818" y="258" fill="#c9a96e" font-family="Inter" font-size="13" font-weight="300" opacity="0.85">TOP CORNER</text>
+
+        <!-- Ball trajectory arc — animated -->
+        <path class="ball-arc"
+          d="M 220 480 C 280 300, 420 180, 620 210"
+          fill="none"
+          stroke="#c9a96e"
+          stroke-width="2.5"
+          stroke-dasharray="900"
+          stroke-dashoffset="900"
+          stroke-linecap="round"
+        />
+
+        <!-- Arrowhead at end of arc -->
+        <polygon class="arc-arrow" points="620,210 608,222 630,220" fill="#c9a96e" opacity="0.9"/>
+
+        <!-- Ball dot (animated) -->
+        <circle class="ball-dot" cx="220" cy="480" r="7" fill="#c9a96e" opacity="0"/>
+
+        <!-- Cross origin marker -->
+        <circle cx="220" cy="480" r="5" fill="none" stroke="#c9a96e" stroke-width="1.5" opacity="0.6"/>
+        <text x="195" y="505" fill="#c9a96e" font-family="Inter" font-size="12" font-weight="300" opacity="0.7">CROSS</text>
+
+        <!-- Zidane position marker -->
+        <circle cx="490" cy="340" r="5" fill="#ffffff" opacity="0.5"/>
+        <text x="500" y="360" fill="#ffffff" font-family="Inter" font-size="12" font-weight="300" opacity="0.6">ZZ</text>
+
+        <!-- Left flank label -->
+        <text x="70" y="560" fill="#c9a96e" font-family="Inter" font-size="11" font-weight="300" opacity="0.5" letter-spacing="2">LEFT FLANK</text>
+
+      </svg>
+
+      <!-- Zidane silhouette (CSS-drawn) -->
+      <div class="zidane-silhouette">
+        <svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">
+          <!-- Stylized volley silhouette -->
+          <!-- Body -->
+          <ellipse cx="100" cy="60" rx="22" ry="28" fill="#f0ece0" opacity="0.9"/>
+          <!-- Torso leaning back -->
+          <path d="M78 85 Q70 130 65 165 Q90 175 115 170 Q118 130 122 85 Z" fill="#f0ece0" opacity="0.9"/>
+          <!-- Left arm raised -->
+          <path d="M78 95 Q50 80 35 65" stroke="#f0ece0" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.9"/>
+          <!-- Right arm -->
+          <path d="M122 95 Q148 105 158 120" stroke="#f0ece0" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.9"/>
+          <!-- Left leg down -->
+          <path d="M80 168 Q72 210 68 250 Q80 255 90 252 Q95 215 100 175" fill="#f0ece0" opacity="0.9"/>
+          <!-- Right leg — volley kick extended -->
+          <path d="M110 168 Q125 200 155 230 Q162 222 158 215 Q138 195 125 165" fill="#f0ece0" opacity="0.9"/>
+          <!-- Boot at end of kick -->
+          <ellipse cx="157" cy="224" rx="16" ry="9" fill="#f0ece0" opacity="0.9" transform="rotate(-30 157 224)"/>
+          <!-- Ball near boot -->
+          <circle cx="175" cy="210" r="10" fill="none" stroke="#c9a96e" stroke-width="2" opacity="0.85"/>
+        </svg>
+      </div>
+
+      <!-- Date badge -->
+      <div class="date-badge">
+        <span class="date-label">HAMPDEN PARK · GLASGOW</span>
+      </div>
+
+      <!-- Pull quote bottom center -->
+      <div class="pull-quote">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="quote-text">The greatest goal ever scored in a Champions League final.</p>
+        <span class="quote-mark closing">&rdquo;</span>
+      </div>
+
+    </div>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;800&display=swap');
+
+      [data-composition-id="beat-07"] {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0d0d0d;
+      }
+
+      [data-composition-id="beat-07"] .bg-photo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        opacity: 0;
+        z-index: 0;
+        filter: grayscale(100%) contrast(1.1);
+      }
+
+      [data-composition-id="beat-07"] .container {
+        width: 1920px;
+        height: 1080px;
+        position: relative;
+        overflow: hidden;
+        background: #0d0d0d;
+        z-index: 1;
+      }
+
+      [data-composition-id="beat-07"] .vignette {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.75) 100%);
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* Heading block top-left */
+      [data-composition-id="beat-07"] .heading-block {
+        position: absolute;
+        top: 80px;
+        left: 100px;
+        z-index: 10;
+      }
+
+      [data-composition-id="beat-07"] .heading {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 96px;
+        color: #f0ece0;
+        margin: 0 0 16px 0;
+        line-height: 1.0;
+        letter-spacing: -1px;
+      }
+
+      [data-composition-id="beat-07"] .gold-rule {
+        width: 520px;
+        height: 4px;
+        background: #c9a96e;
+        margin-bottom: 22px;
+        transform-origin: left center;
+      }
+
+      [data-composition-id="beat-07"] .subheading {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 52px;
+        color: #c9a96e;
+        margin: 0;
+        line-height: 1.2;
+      }
+
+      /* Central pitch diagram */
+      [data-composition-id="beat-07"] .pitch-diagram {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 860px;
+        height: 580px;
+        z-index: 5;
+        opacity: 0;
+      }
+
+      /* Zidane silhouette */
+      [data-composition-id="beat-07"] .zidane-silhouette {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) translateX(60px) translateY(20px);
+        width: 200px;
+        height: 320px;
+        z-index: 8;
+        opacity: 0;
+        filter: drop-shadow(0 0 18px rgba(201, 169, 110, 0.3));
+      }
+
+      [data-composition-id="beat-07"] .zidane-silhouette svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Date badge */
+      [data-composition-id="beat-07"] .date-badge {
+        position: absolute;
+        top: 92px;
+        right: 100px;
+        z-index: 10;
+        opacity: 0;
+        border-left: 3px solid #c9a96e;
+        padding-left: 18px;
+      }
+
+      [data-composition-id="beat-07"] .date-label {
+        font-family: 'Inter', sans-serif;
+        font-weight: 300;
+        font-size: 20px;
+        color: #c9a96e;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+
+      /* Pull quote */
+      [data-composition-id="beat-07"] .pull-quote {
+        position: absolute;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        text-align: center;
+        opacity: 0;
+        width: 900px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      [data-composition-id="beat-07"] .quote-mark {
+        font-family: 'Playfair Display', serif;
+        font-size: 72px;
+        color: #c9a96e;
+        line-height: 1;
+        opacity: 0.6;
+        flex-shrink: 0;
+        margin-top: -8px;
+      }
+
+      [data-composition-id="beat-07"] .quote-mark.closing {
+        align-self: flex-end;
+        margin-bottom: -8px;
+        margin-top: 0;
+      }
+
+      [data-composition-id="beat-07"] .quote-text {
+        font-family: 'Inter', sans-serif;
+        font-weight: 300;
+        font-size: 28px;
+        color: #f0ece0;
+        font-style: italic;
+        margin: 0;
+        line-height: 1.55;
+        letter-spacing: 0.3px;
+      }
+
+      /* Arc arrow initially hidden until arc draws */
+      [data-composition-id="beat-07"] .arc-arrow {
+        opacity: 0.9;
+      }
+    </style>
+
+  </div>
+</template>

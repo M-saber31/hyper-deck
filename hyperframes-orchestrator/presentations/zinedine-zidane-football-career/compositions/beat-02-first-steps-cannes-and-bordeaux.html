@@ -1,0 +1,392 @@
+<template id="beat-02-template">
+  <div data-composition-id="beat-02" data-width="1920" data-height="1080" data-duration="6.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // Background image fade in
+        tl.fromTo("[data-composition-id='beat-02'] .bg-image",
+          { opacity: 0 },
+          { opacity: 1, duration: 1.2, ease: "power2.out" }, 0.0);
+
+        // Heading fade up
+        tl.fromTo("[data-composition-id='beat-02'] .heading",
+          { y: 30, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" }, 0.2);
+
+        // Gold rule draws left to right
+        tl.fromTo("[data-composition-id='beat-02'] .gold-rule",
+          { scaleX: 0, opacity: 1 },
+          { scaleX: 1, opacity: 1, duration: 0.5, ease: "power2.out" }, 0.9);
+
+        // Subtitle fade in
+        tl.fromTo("[data-composition-id='beat-02'] .subtitle",
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 1.1);
+
+        // Timeline line draws left to right
+        tl.fromTo("[data-composition-id='beat-02'] .timeline-line",
+          { scaleX: 0, opacity: 1 },
+          { scaleX: 1, opacity: 1, duration: 1.0, ease: "power2.out" }, 1.4);
+
+        // Node 1 - Cannes 1989
+        tl.fromTo("[data-composition-id='beat-02'] .node-1",
+          { scale: 0, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)" }, 1.8);
+        tl.fromTo("[data-composition-id='beat-02'] .node-1-labels",
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 2.0);
+
+        // Node 2 - Bordeaux 1992
+        tl.fromTo("[data-composition-id='beat-02'] .node-2",
+          { scale: 0, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)" }, 2.0);
+        tl.fromTo("[data-composition-id='beat-02'] .node-2-labels",
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 2.2);
+
+        // Node 3 - Juventus 1996
+        tl.fromTo("[data-composition-id='beat-02'] .node-3",
+          { scale: 0, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)" }, 2.2);
+        tl.fromTo("[data-composition-id='beat-02'] .node-3-labels",
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 2.4);
+
+        // Node 4 - Real Madrid 2001
+        tl.fromTo("[data-composition-id='beat-02'] .node-4",
+          { scale: 0, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)" }, 2.4);
+        tl.fromTo("[data-composition-id='beat-02'] .node-4-labels",
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 2.6);
+
+        // Stat block fade in
+        tl.fromTo("[data-composition-id='beat-02'] .stat-block",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 2.8);
+
+        // Count up stat number
+        const counter = { val: 0 };
+        tl.fromTo(counter, { val: 0 }, {
+          val: 28,
+          duration: 1.2,
+          ease: "power3.out",
+          onUpdate: function () {
+            const el = document.querySelector("[data-composition-id='beat-02'] .stat-number");
+            if (el) el.textContent = Math.round(counter.val);
+          }
+        }, 3.0);
+
+        // Exit fade
+        tl.fromTo("[data-composition-id='beat-02'] .container",
+          { opacity: 1 },
+          { opacity: 0, duration: 0.4, ease: "power2.in" }, 5.6);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["beat-02"] = tl;
+      })();
+    </script>
+
+    <!-- Background image -->
+    <img class="bg-image" src="../assets/beat-02-image.jpg" alt="" />
+
+    <!-- Dark overlay -->
+    <div class="bg-overlay"></div>
+
+    <!-- Main container -->
+    <div class="container">
+
+      <!-- Left content -->
+      <div class="left-content">
+        <h1 class="heading">The Ascent</h1>
+        <div class="gold-rule"></div>
+        <p class="subtitle">From La Castellane to the stages of Europe</p>
+      </div>
+
+      <!-- Timeline section -->
+      <div class="timeline-section">
+        <div class="timeline-track">
+          <div class="timeline-line"></div>
+
+          <!-- Node 1: Cannes 1989 (gold highlight) -->
+          <div class="timeline-node node-pos-1">
+            <div class="node-labels node-1-labels node-labels-above">
+              <span class="node-year">1989</span>
+            </div>
+            <div class="node-dot node-1 node-gold"></div>
+            <div class="node-labels node-1-labels node-labels-below">
+              <span class="node-club">Cannes</span>
+            </div>
+          </div>
+
+          <!-- Node 2: Bordeaux 1992 (gold highlight) -->
+          <div class="timeline-node node-pos-2">
+            <div class="node-labels node-2-labels node-labels-above">
+              <span class="node-year">1992</span>
+            </div>
+            <div class="node-dot node-2 node-gold"></div>
+            <div class="node-labels node-2-labels node-labels-below">
+              <span class="node-club">Bordeaux</span>
+            </div>
+          </div>
+
+          <!-- Node 3: Juventus 1996 (navy) -->
+          <div class="timeline-node node-pos-3">
+            <div class="node-labels node-3-labels node-labels-above">
+              <span class="node-year">1996</span>
+            </div>
+            <div class="node-dot node-3 node-navy"></div>
+            <div class="node-labels node-3-labels node-labels-below">
+              <span class="node-club">Juventus</span>
+            </div>
+          </div>
+
+          <!-- Node 4: Real Madrid 2001 (navy) -->
+          <div class="timeline-node node-pos-4">
+            <div class="node-labels node-4-labels node-labels-above">
+              <span class="node-year">2001</span>
+            </div>
+            <div class="node-dot node-4 node-navy"></div>
+            <div class="node-labels node-4-labels node-labels-below">
+              <span class="node-club">Real Madrid</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat callout bottom right -->
+      <div class="stat-block">
+        <div class="stat-number">0</div>
+        <div class="stat-caption">Goals at Bordeaux</div>
+      </div>
+
+    </div>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;800&display=swap');
+
+      [data-composition-id="beat-02"] {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0d0d0d;
+      }
+
+      [data-composition-id="beat-02"] .bg-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        opacity: 0;
+        z-index: 0;
+        filter: grayscale(100%) brightness(0.25);
+      }
+
+      [data-composition-id="beat-02"] .bg-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        background: linear-gradient(135deg, rgba(13,13,13,0.92) 0%, rgba(13,13,13,0.75) 60%, rgba(13,13,13,0.88) 100%);
+        z-index: 1;
+      }
+
+      [data-composition-id="beat-02"] .container {
+        width: 1920px;
+        height: 1080px;
+        position: relative;
+        overflow: hidden;
+        z-index: 2;
+      }
+
+      /* Left content */
+      [data-composition-id="beat-02"] .left-content {
+        position: absolute;
+        top: 80px;
+        left: 100px;
+        width: 860px;
+      }
+
+      [data-composition-id="beat-02"] .heading {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 96px;
+        color: #f0ece0;
+        margin: 0 0 20px 0;
+        line-height: 1.05;
+        letter-spacing: -1px;
+      }
+
+      [data-composition-id="beat-02"] .gold-rule {
+        width: 320px;
+        height: 4px;
+        background: #c9a96e;
+        margin-bottom: 28px;
+        transform-origin: left center;
+      }
+
+      [data-composition-id="beat-02"] .subtitle {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 32px;
+        color: #c9a96e;
+        margin: 0;
+        opacity: 0.9;
+        letter-spacing: 0.5px;
+      }
+
+      /* Timeline section */
+      [data-composition-id="beat-02"] .timeline-section {
+        position: absolute;
+        top: 50%;
+        left: 100px;
+        right: 100px;
+        transform: translateY(-50%);
+        margin-top: 60px;
+      }
+
+      [data-composition-id="beat-02"] .timeline-track {
+        position: relative;
+        width: 1720px;
+        height: 160px;
+        display: flex;
+        align-items: center;
+      }
+
+      [data-composition-id="beat-02"] .timeline-line {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 1720px;
+        height: 3px;
+        background: linear-gradient(90deg, #c9a96e 0%, #c9a96e 30%, #4a6a9b 50%, #1a3a6b 100%);
+        transform: translateY(-50%) scaleX(0);
+        transform-origin: left center;
+      }
+
+      /* Node positions */
+      [data-composition-id="beat-02"] .timeline-node {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform: translateX(-50%);
+      }
+
+      [data-composition-id="beat-02"] .node-pos-1 { left: 180px; }
+      [data-composition-id="beat-02"] .node-pos-2 { left: 580px; }
+      [data-composition-id="beat-02"] .node-pos-3 { left: 1140px; }
+      [data-composition-id="beat-02"] .node-pos-4 { left: 1600px; }
+
+      [data-composition-id="beat-02"] .node-dot {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 3px solid #f0ece0;
+        position: relative;
+        z-index: 3;
+        flex-shrink: 0;
+      }
+
+      [data-composition-id="beat-02"] .node-gold {
+        background: #c9a96e;
+        border-color: #c9a96e;
+        box-shadow: 0 0 18px rgba(201, 169, 110, 0.7), 0 0 40px rgba(201, 169, 110, 0.3);
+        width: 34px;
+        height: 34px;
+      }
+
+      [data-composition-id="beat-02"] .node-navy {
+        background: #1a3a6b;
+        border-color: #4a6a9b;
+      }
+
+      [data-composition-id="beat-02"] .node-labels {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      [data-composition-id="beat-02"] .node-labels-above {
+        margin-bottom: 14px;
+      }
+
+      [data-composition-id="beat-02"] .node-labels-below {
+        margin-top: 14px;
+      }
+
+      [data-composition-id="beat-02"] .node-year {
+        font-family: 'Inter', sans-serif;
+        font-weight: 800;
+        font-size: 26px;
+        color: #ffffff;
+        letter-spacing: 1px;
+        white-space: nowrap;
+      }
+
+      [data-composition-id="beat-02"] .node-club {
+        font-family: 'Inter', sans-serif;
+        font-weight: 300;
+        font-size: 20px;
+        color: #f0ece0;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        opacity: 0.85;
+      }
+
+      /* Gold node year override */
+      [data-composition-id="beat-02"] .node-pos-1 .node-year,
+      [data-composition-id="beat-02"] .node-pos-2 .node-year {
+        color: #c9a96e;
+        font-size: 28px;
+      }
+
+      [data-composition-id="beat-02"] .node-pos-1 .node-club,
+      [data-composition-id="beat-02"] .node-pos-2 .node-club {
+        color: #c9a96e;
+        opacity: 1;
+      }
+
+      /* Stat block */
+      [data-composition-id="beat-02"] .stat-block {
+        position: absolute;
+        bottom: 90px;
+        right: 100px;
+        text-align: right;
+        opacity: 0;
+      }
+
+      [data-composition-id="beat-02"] .stat-number {
+        font-family: 'Inter', sans-serif;
+        font-weight: 800;
+        font-size: 120px;
+        color: #c9a96e;
+        line-height: 1;
+        letter-spacing: -4px;
+        text-shadow: 0 0 40px rgba(201, 169, 110, 0.4);
+      }
+
+      [data-composition-id="beat-02"] .stat-caption {
+        font-family: 'Inter', sans-serif;
+        font-weight: 300;
+        font-size: 20px;
+        color: #ffffff;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-top: 4px;
+        opacity: 0.85;
+      }
+    </style>
+
+  </div>
+</template>

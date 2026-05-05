@@ -1,0 +1,9 @@
+{
+  "name": "zinedine-zidane-football-career",
+  "scripts": {
+    "dev": "npx hyperframes@0.4.43 preview",
+    "check": "npx hyperframes@0.4.43 lint && npx hyperframes@0.4.43 validate",
+    "render": "npx hyperframes@0.4.43 render",
+    "publish": "npx hyperframes@0.4.43 publish"
+  }
+}

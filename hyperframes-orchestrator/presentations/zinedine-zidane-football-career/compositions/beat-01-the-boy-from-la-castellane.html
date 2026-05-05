@@ -1,0 +1,259 @@
+<template id="beat-01-template">
+  <div data-composition-id="beat-01" data-width="1920" data-height="1080" data-duration="7.0">
+
+    <!-- 1. GSAP — always first -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+    <!-- 2. Timeline — always second -->
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // Background image Ken Burns zoom + fade in
+        tl.fromTo("[data-composition-id='beat-01'] .bg-photo",
+          { opacity: 0, scale: 1.0 },
+          { opacity: 1, scale: 1.05, duration: 6.0, ease: "linear" }, 0.0);
+
+        // Dark overlay fade in
+        tl.fromTo("[data-composition-id='beat-01'] .bg-overlay",
+          { opacity: 0 },
+          { opacity: 1, duration: 1.2, ease: "power2.out" }, 0.0);
+
+        // Chapter label fade in
+        tl.fromTo("[data-composition-id='beat-01'] .chapter-label",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.3);
+
+        // Main heading fade up
+        tl.fromTo("[data-composition-id='beat-01'] .main-heading",
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 0.7);
+
+        // Gold rule draws left to right
+        tl.fromTo("[data-composition-id='beat-01'] .gold-rule",
+          { scaleX: 0, opacity: 1 },
+          { scaleX: 1, opacity: 1, duration: 0.5, ease: "power2.out" }, 1.5);
+
+        // Sub-heading fade up
+        tl.fromTo("[data-composition-id='beat-01'] .sub-heading",
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 2.1);
+
+        // Caption fade in
+        tl.fromTo("[data-composition-id='beat-01'] .caption",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.6, ease: "power2.out" }, 2.8);
+
+        // Football roll animation
+        tl.fromTo("[data-composition-id='beat-01'] .football-wrap",
+          { opacity: 0, x: 60 },
+          { opacity: 1, x: 0, duration: 0.8, ease: "power2.out" }, 3.2);
+
+        tl.fromTo("[data-composition-id='beat-01'] .football",
+          { x: 0, rotation: 0 },
+          { x: -80, rotation: -360, duration: 3.0, ease: "power1.inOut" }, 3.5);
+
+        // Exit fade out
+        tl.fromTo("[data-composition-id='beat-01'] .container",
+          { opacity: 1 },
+          { opacity: 0, duration: 0.4, ease: "power2.in" }, 6.6);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["beat-01"] = tl;
+      })();
+    </script>
+
+    <!-- 3. Visual elements -->
+    <div class="container">
+
+      <!-- Background photo -->
+      <img class="bg-photo" src="../assets/beat-01-image.jpg" alt="La Castellane" />
+
+      <!-- Dark overlay -->
+      <div class="bg-overlay"></div>
+
+      <!-- Vignette -->
+      <div class="vignette"></div>
+
+      <!-- Center content block -->
+      <div class="center-block">
+        <div class="chapter-label">Chapter I</div>
+        <h1 class="main-heading">ZINEDINE ZIDANE</h1>
+        <div class="gold-rule-wrap">
+          <div class="gold-rule"></div>
+        </div>
+        <h2 class="sub-heading">A Football Career for the Ages</h2>
+      </div>
+
+      <!-- Bottom-left caption -->
+      <div class="caption">La Castellane, Marseille &mdash; 1972</div>
+
+      <!-- Football graphic bottom-right -->
+      <div class="football-wrap">
+        <svg class="football" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" width="80" height="80">
+          <circle cx="40" cy="40" r="38" fill="none" stroke="#c9a96e" stroke-width="2" opacity="0.7"/>
+          <circle cx="40" cy="40" r="38" fill="#1a1a1a" opacity="0.5"/>
+          <!-- Pentagon patches stylized -->
+          <polygon points="40,14 50,22 46,34 34,34 30,22" fill="none" stroke="#c9a96e" stroke-width="1.5" opacity="0.8"/>
+          <polygon points="62,30 70,40 62,50 52,46 52,34" fill="none" stroke="#c9a96e" stroke-width="1.5" opacity="0.6"/>
+          <polygon points="18,30 28,34 28,46 18,50 10,40" fill="none" stroke="#c9a96e" stroke-width="1.5" opacity="0.6"/>
+          <polygon points="34,66 30,54 40,48 50,54 46,66" fill="none" stroke="#c9a96e" stroke-width="1.5" opacity="0.6"/>
+          <line x1="40" y1="34" x2="40" y2="14" stroke="#c9a96e" stroke-width="1" opacity="0.4"/>
+          <line x1="52" y1="34" x2="62" y2="30" stroke="#c9a96e" stroke-width="1" opacity="0.4"/>
+          <line x1="50" y1="46" x2="46" y2="54" stroke="#c9a96e" stroke-width="1" opacity="0.4"/>
+          <line x1="34" y1="54" x2="30" y2="46" stroke="#c9a96e" stroke-width="1" opacity="0.4"/>
+          <line x1="28" y1="34" x2="18" y2="30" stroke="#c9a96e" stroke-width="1" opacity="0.4"/>
+        </svg>
+        <div class="concrete-label">La Castellane</div>
+      </div>
+
+    </div>
+
+    <!-- 4. Scoped styles -->
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;800&display=swap');
+
+      [data-composition-id="beat-01"] .container {
+        width: 1920px;
+        height: 1080px;
+        position: relative;
+        overflow: hidden;
+        background-color: #0d0d0d;
+      }
+
+      [data-composition-id="beat-01"] .bg-photo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        object-position: center;
+        filter: grayscale(100%) contrast(1.1) brightness(0.55);
+        z-index: 0;
+        transform-origin: center center;
+        opacity: 0;
+      }
+
+      [data-composition-id="beat-01"] .bg-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        background-color: #0d0d0d;
+        opacity: 0;
+        z-index: 1;
+      }
+
+      [data-composition-id="beat-01"] .vignette {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.75) 100%);
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      [data-composition-id="beat-01"] .center-block {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        z-index: 10;
+        width: 1200px;
+      }
+
+      [data-composition-id="beat-01"] .chapter-label {
+        font-family: 'Inter', sans-serif;
+        font-weight: 300;
+        font-size: 20px;
+        color: #c9a96e;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+        opacity: 0;
+      }
+
+      [data-composition-id="beat-01"] .main-heading {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 96px;
+        color: #f0ece0;
+        letter-spacing: 10px;
+        margin: 0 0 0 0;
+        line-height: 1.05;
+        opacity: 0;
+      }
+
+      [data-composition-id="beat-01"] .gold-rule-wrap {
+        display: flex;
+        justify-content: center;
+        margin: 22px auto 24px auto;
+        width: 100%;
+      }
+
+      [data-composition-id="beat-01"] .gold-rule {
+        width: 520px;
+        height: 4px;
+        background-color: #c9a96e;
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+
+      [data-composition-id="beat-01"] .sub-heading {
+        font-family: 'Playfair Display', serif;
+        font-weight: 400;
+        font-style: italic;
+        font-size: 52px;
+        color: #f0ece0;
+        margin: 0;
+        opacity: 0;
+        letter-spacing: 1px;
+      }
+
+      [data-composition-id="beat-01"] .caption {
+        position: absolute;
+        bottom: 80px;
+        left: 100px;
+        font-family: 'Inter', sans-serif;
+        font-weight: 300;
+        font-size: 20px;
+        color: #f0ece0;
+        letter-spacing: 2px;
+        opacity: 0;
+        z-index: 10;
+      }
+
+      [data-composition-id="beat-01"] .football-wrap {
+        position: absolute;
+        bottom: 60px;
+        right: 120px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        opacity: 0;
+        z-index: 10;
+      }
+
+      [data-composition-id="beat-01"] .football {
+        display: block;
+        filter: drop-shadow(0 0 8px rgba(201, 169, 110, 0.3));
+      }
+
+      [data-composition-id="beat-01"] .concrete-label {
+        font-family: 'Inter', sans-serif;
+        font-weight: 300;
+        font-size: 14px;
+        color: #c9a96e;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        opacity: 0.7;
+      }
+    </style>
+  </div>
+</template>
